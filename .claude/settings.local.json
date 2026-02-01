@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout:*)",
+      "Bash(py:*)",
+      "Bash(magick:*)",
+      "Bash(convert:*)",
+      "WebFetch(domain:www.mathsecr.com)",
+      "WebSearch",
+      "Bash(npm run build:*)",
+      "Bash(npm i:*)",
+      "Bash(vercel --prod --yes:*)",
+      "Bash(vercel login)",
+      "Bash(vercel:*)",
+      "mcp__hey-daddy__list_tasks",
+      "Bash(ls:*)",
+      "Bash(npx vercel:*)",
+      "Bash(npx tsc:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: 나만의 틀 랜딩 페이지 - 초기 버전 + 쇼케이스 섹션\n\n- React 18 + TypeScript + Vite + Tailwind CSS 기반 랜딩 페이지\n- 19개 섹션 컴포넌트 \\(Navbar, Hero, Problem, Solution, Pricing 등\\)\n- MyTemplateShowcase 섹션 추가:\n  - Before/After 비교 토글\n  - 3단계 사용법 시각화\n  - 숫자/통계 카운트업 애니메이션\n  - CTA 버튼 \\(사전등록 유도\\)\n- Framer Motion 애니메이션\n- 반응형 디자인 \\(모바일/태블릿/데스크탑\\)\n- Vercel 배포 완료\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}

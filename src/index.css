@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-blue: #0052FF;
+  --accent-yellow: #FFD700;
+  --gradient-start: #0052FF;
+  --gradient-end: #00D084;
+  --bg-light: #F5F5F5;
+  --bg-dark: #1A1A1A;
+  --text-dark: #222222;
+  --text-light: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0041CC;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Section Styles */
+.section-padding {
+  @apply py-16 md:py-24 lg:py-32 px-4 md:px-8;
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply bg-primary text-white font-semibold py-3 px-8 rounded-full
+         hover:bg-primary-dark transition-all duration-300
+         hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply bg-white text-primary font-semibold py-3 px-8 rounded-full
+         border-2 border-primary hover:bg-primary hover:text-white
+         transition-all duration-300;
+}
+
+.btn-accent {
+  @apply bg-accent-yellow text-dark font-bold py-3 px-8 rounded-full
+         hover:bg-yellow-400 transition-all duration-300
+         hover:shadow-lg hover:shadow-accent-yellow/30 hover:-translate-y-0.5;
+}
+
+/* Glow Effects */
+.glow-blue {
+  transition: all 0.3s ease;
+}
+.glow-blue:hover {
+  box-shadow: 0 0 20px rgba(0, 82, 255, 0.5), 0 0 40px rgba(0, 82, 255, 0.3), 0 0 60px rgba(0, 82, 255, 0.1);
+}
+
+.glow-yellow {
+  transition: all 0.3s ease;
+}
+.glow-yellow:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.2);
+}
+
+.glow-green {
+  transition: all 0.3s ease;
+}
+.glow-green:hover {
+  box-shadow: 0 0 20px rgba(0, 208, 132, 0.5), 0 0 40px rgba(0, 208, 132, 0.3), 0 0 60px rgba(0, 208, 132, 0.1);
+}
+
+.glow-gradient {
+  transition: all 0.3s ease;
+}
+.glow-gradient:hover {
+  box-shadow: 0 0 25px rgba(0, 82, 255, 0.4), 0 0 50px rgba(0, 208, 132, 0.3);
+}
+
+/* Interactive Card Hover */
+.card-interactive {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-interactive:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Neon Text Glow */
+.text-glow-blue:hover {
+  text-shadow: 0 0 10px rgba(0, 82, 255, 0.8), 0 0 20px rgba(0, 82, 255, 0.6), 0 0 30px rgba(0, 82, 255, 0.4);
+}
+
+.text-glow-yellow:hover {
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+/* Pulse Animation on Hover */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 82, 255, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(0, 82, 255, 0.6), 0 0 60px rgba(0, 208, 132, 0.4); }
+}
+
+.hover-pulse:hover {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Border Glow Effect */
+.border-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+.border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0052FF, #00D084, #FFD700);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+}
+.border-glow:hover::after {
+  opacity: 1;
+}
+
+/* Icon Bounce */
+.icon-bounce:hover svg,
+.icon-bounce:hover .lucide {
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
